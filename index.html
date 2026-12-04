@@ -88,6 +88,7 @@
   }
   .btn:active{transform:scale(.985)}
   .btn.primary{flex:1;background:var(--brand);color:#04211e;border-color:transparent;font-weight:600}
+  .btn.primary.pause{background:#e5484d;color:#fff}
   .btn.ghost{flex:0 0 96px;background:var(--card);color:var(--muted)}
 
   .stats{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:0 4px}
@@ -323,6 +324,12 @@
     if(e && e.textContent !== val) e.textContent = val;
   }
 
+  function setToggle(label, pausing){
+    var b = $('toggle');
+    if(b.textContent !== label) b.textContent = label;
+    b.classList.toggle('pause', !!pausing);
+  }
+
   function applyColor(key){
     var c = COLORS[key] || COLORS.idle;
     root.style.setProperty('--accent', c[0]);
@@ -432,7 +439,7 @@
     dur = cur.dur * 1000;
     remain = dur;
     status = 'running';
-    setText('toggle', '暂停');
+    setToggle('暂停', true);
     requestWakeLock();
     onPhase();
     render();
@@ -442,11 +449,11 @@
     if(status === 'idle' || status === 'done'){ begin(); return; }
     if(status === 'running'){
       status = 'paused';
-      setText('toggle', '继续');
+      setToggle('继续', false);
       releaseWakeLock();
     }else{
       status = 'running';
-      setText('toggle', '暂停');
+      setToggle('暂停', true);
       requestWakeLock();
     }
     render();
@@ -460,7 +467,7 @@
     cur = null;
     dur = 0;
     remain = 0;
-    setText('toggle', '开始');
+    setToggle('开始', false);
     releaseWakeLock();
     applyColor('idle');
     render();
@@ -483,7 +490,7 @@
     idx = 0;
     dur = 0;
     remain = 0;
-    setText('toggle', '再来一组');
+    setToggle('再来一组', false);
     releaseWakeLock();
     applyColor('done');
     recordSession();
@@ -568,7 +575,7 @@
   document.addEventListener('visibilitychange', function(){
     if(document.hidden && status === 'running'){
       status = 'paused';
-      setText('toggle', '继续');
+      setToggle('继续', false);
       releaseWakeLock();
     }else if(!document.hidden && status === 'running'){
       requestWakeLock();
