@@ -4,9 +4,7 @@
 
 ### [▶ 立即打开凯格尔训练器](https://quancai242.github.io/kegel/)
 
-直接访问：<https://quancai242.github.io/kegel/>
-
-离线使用：下载仓库后打开 `kegel-pc-trainer.html`。
+点一下即可使用，无需安装。离线使用：下载仓库后打开 `kegel-pc-trainer.html`。
 
 一个单文件的凯格尔运动（盆底肌训练）计时器，打开网页即可使用，适配手机和桌面，无需安装、无需构建、无第三方依赖。
 
