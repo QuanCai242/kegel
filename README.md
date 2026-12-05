@@ -1,5 +1,13 @@
 # 凯格尔 · PC 肌训练
 
+## 在线使用
+
+### [▶ 立即打开凯格尔训练器](https://quancai242.github.io/kegel/)
+
+直接访问：<https://quancai242.github.io/kegel/>
+
+离线使用：下载仓库后打开 `kegel-pc-trainer.html`。
+
 一个单文件的凯格尔运动（盆底肌训练）计时器，打开网页即可使用，适配手机和桌面，无需安装、无需构建、无第三方依赖。
 
 ## 功能
@@ -23,25 +31,15 @@
 
 收缩与保持合并为一个阶段（收缩并保持），随后放松；每完成一组，除最后一组外进入组间休息。
 
-## 使用方法
-
-1. 直接双击 `index.html`，用浏览器打开。
-2. 或在本目录启动任意静态服务器，例如：
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-   然后访问 `http://localhost:8000`。
-
-3. 选择档位，点击「开始」，跟随圆环和倒计时完成收缩与放松。
-
-## 项目结构
+## 文件说明
 
 ```text
 kegel/
-└── index.html   # 全部 HTML / CSS / JavaScript 均在此文件内
+├── kegel-pc-trainer.html   # 主程序：全部 HTML / CSS / JavaScript 都在这里
+└── index.html              # GitHub Pages 入口，自动跳转到主程序
 ```
+
+> 主程序使用独立、描述性的文件名，避免与其他项目混淆；`index.html` 只负责跳转，不是训练器本体。
 
 ## 数据说明
 
